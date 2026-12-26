@@ -82,11 +82,10 @@ automatically, as do the stats.
 
 ## Storefront analytics
 
-Add `classroomtools.io` in Umami Cloud. Set the GitHub Actions repository
-variable `UMAMI_WEBSITE_ID` to its public website ID and rebuild. For a manual
-build, set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` before running `npm run build`.
-With no ID the tracker stays off. Removing the variable and rebuilding disables
-it. No API key is needed.
+The public Umami Cloud embed ID lives in `components/StorefrontAnalytics.tsx`
+so all static exports use the same configuration. Only `classroomtools.io`
+and `www.classroomtools.io` load the script. To disable tracking everywhere,
+set `websiteId` to an empty string and redeploy. No API key is needed.
 
 In Umami's Events report, select `tool_preview` or `tool_open` and break down
 by `tool` (display name), `slug` (stable identifier) or `placement` (featured,

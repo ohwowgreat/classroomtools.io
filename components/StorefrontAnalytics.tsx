@@ -5,7 +5,8 @@ import { useEffect, useState } from 'react'
 import { storefrontFilter } from '@/lib/toolAnalytics'
 
 const domains = ['classroomtools.io', 'www.classroomtools.io']
-const websiteId = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID?.trim()
+// Public Umami embed ID. Keep the same value for all static export pipelines.
+const websiteId = '92759d66-01e5-4132-a3f3-90cf3fe3179d'
 
 declare global {
   interface Window {
