@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { toolEvent } from '@/lib/toolAnalytics'
 import { getTools, getTool } from '@/data/tools'
 import { ToolStatus, ToolModel, ToolScreenshot } from '@/components/ToolMeta'
 import FeedbackForm from '@/components/FeedbackForm'
@@ -48,7 +49,7 @@ export default async function ToolPage({ params }: Props) {
           <p className={styles.toolTagline}>{tool.tagline}</p>
           <p className={styles.toolDescription}>{tool.description}</p>
           {tool.externalUrl || tool.githubUrl ? <div className={styles.toolActions}>
-            {tool.externalUrl ? <a className={`${styles.button} ${styles.primary}`} href={tool.externalUrl} target="_blank" rel="noopener noreferrer">Open {tool.name} <span aria-hidden="true">↗</span></a> : null}
+            {tool.externalUrl ? <a {...toolEvent('tool_open', tool, 'detail')} className={`${styles.button} ${styles.primary}`} href={tool.externalUrl} target="_blank" rel="noopener noreferrer">Open {tool.name} <span aria-hidden="true">↗</span></a> : null}
             {tool.githubUrl ? <a className={`${styles.button} ${tool.externalUrl ? '' : styles.primary}`} href={tool.githubUrl} target="_blank" rel="noopener noreferrer">Source on GitHub <span aria-hidden="true">↗</span></a> : null}
           </div> : null}
           {domain ? <p className={styles.domain}>{domain} · free</p> : null}

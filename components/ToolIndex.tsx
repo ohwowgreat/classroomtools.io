@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { KeyboardEvent, MouseEvent, Ref } from 'react'
 import Link from 'next/link'
+import { toolEvent } from '@/lib/toolAnalytics'
 import type { Tool, ToolStatus } from '@/data/tools'
 import { researchModelLabel } from '@/data/tools'
 import styles from './ToolIndex.module.css'
@@ -38,6 +39,7 @@ function OpenTool({ tool, button = false }: { tool: Tool; button?: boolean }) {
   const url = tool.externalUrl || tool.githubUrl
   if (!url) return <span className={styles.unavailable}>Coming soon</span>
   return <a className={button ? `${styles.button} ${styles.primary}` : styles.openLink} href={url}
+    {...toolEvent('tool_open', tool, button ? 'featured' : 'list')}
     target="_blank" rel="noopener noreferrer" aria-label={`${tool.externalUrl ? 'Open' : 'View source for'} ${tool.name} in a new tab`}>
     {tool.externalUrl ? 'Open tool' : 'View source'} <Arrow />
   </a>
@@ -88,7 +90,7 @@ function PreviewDialog({ preview, onClose }: { preview: Preview | null; onClose:
       {tool.screenshot ? <div className={styles.dialogImage}><ToolImage tool={tool} eager /></div> : null}
       <p id="preview-description" className={styles.dialogDescription}>{tool.description}</p>
       <div className={styles.dialogActions}>
-        {tool.externalUrl ? <a className={`${styles.button} ${styles.primary}`} href={tool.externalUrl} target="_blank" rel="noopener noreferrer">Open {tool.name} <Arrow /></a> : null}
+        {tool.externalUrl ? <a {...toolEvent('tool_open', tool, 'preview')} className={`${styles.button} ${styles.primary}`} href={tool.externalUrl} target="_blank" rel="noopener noreferrer">Open {tool.name} <Arrow /></a> : null}
         {tool.githubUrl ? <a className={styles.textLink} href={tool.githubUrl} target="_blank" rel="noopener noreferrer">Source on GitHub <Arrow /></a> : null}
         <Link className={styles.textLink} href={`/${tool.slug}`}>About this tool <span aria-hidden="true">→</span></Link>
       </div>
@@ -102,6 +104,7 @@ function Spotlight({ tools, onPreview }: { tools: Tool[]; onPreview: (tool: Tool
   const image = useRef<HTMLImageElement>(null)
   const tool = tools[selected]
   if (!tool) return null
+  const previewEvent = toolEvent('tool_preview', tool, 'featured')
   function select(index: number, pointer: boolean) {
     const element = image.current
     element?.getAnimations().forEach(animation => animation.cancel())
@@ -131,19 +134,19 @@ function Spotlight({ tools, onPreview }: { tools: Tool[]; onPreview: (tool: Tool
       </div>
     </div>
     <div id="spot-panel" role="tabpanel" aria-labelledby={`spot-tab-${tool.slug}`} tabIndex={0} className={styles.spotPanel}>
-      <button className={`${styles.previewImage} ${styles.spotImage}`} type="button" aria-label={`Preview ${tool.name}`} onClick={event => onPreview(tool, event)}>
+      <button {...previewEvent} className={`${styles.previewImage} ${styles.spotImage}`} type="button" aria-label={`Preview ${tool.name}`} onClick={event => onPreview(tool, event)}>
         <ToolImage tool={tool} eager imageRef={image} /><span className={styles.imageHint}>Preview <Arrow /></span>
       </button>
       <div className={styles.spotCopy}>
         <div className={styles.spotHeading}>
-          <h2><button className={styles.titleButton} type="button" onClick={event => onPreview(tool, event)}>{tool.name}</button></h2>
+          <h2><button {...previewEvent} className={styles.titleButton} type="button" onClick={event => onPreview(tool, event)}>{tool.name}</button></h2>
           <Status tool={tool} />
         </div>
         <p className={styles.spotTagline}>{tool.tagline}</p>
         <p className={styles.spotDescription}>{featureCopy[tool.slug]}</p>
         <div className={styles.spotActions}>
           <OpenTool tool={tool} button />
-          <button className={styles.textLink} type="button" onClick={event => onPreview(tool, event)}>Take a closer look <span aria-hidden="true">→</span></button>
+          <button {...previewEvent} className={styles.textLink} type="button" onClick={event => onPreview(tool, event)}>Take a closer look <span aria-hidden="true">→</span></button>
         </div>
         <div className={styles.spotModel}><Model tool={tool} /></div>
       </div>
@@ -203,12 +206,12 @@ export default function ToolIndex({ tools }: { tools: Tool[] }) {
       <Spotlight tools={featured} onPreview={openPreview} />
       <div className={styles.list}>
         {shown.map((tool, index) => <article className={styles.row} key={tool.slug} data-tool={tool.slug}>
-          <button className={styles.previewImage} type="button" aria-label={`Preview ${tool.name}`} onClick={event => openPreview(tool, event)}>
+          <button {...toolEvent('tool_preview', tool, 'list')} className={styles.previewImage} type="button" aria-label={`Preview ${tool.name}`} onClick={event => openPreview(tool, event)}>
             <ToolImage tool={tool} eager={index < 3} /><span className={styles.imageHint}>Preview <Arrow /></span>
           </button>
           <div className={styles.rowCopy}>
             <div className={styles.rowHeading}>
-              <h3><button className={styles.titleButton} type="button" onClick={event => openPreview(tool, event)}>{tool.name}</button></h3>
+              <h3><button {...toolEvent('tool_preview', tool, 'list')} className={styles.titleButton} type="button" onClick={event => openPreview(tool, event)}>{tool.name}</button></h3>
               <Status tool={tool} />
             </div>
             <p className={styles.tagline}>{tool.tagline}</p>

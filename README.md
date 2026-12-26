@@ -80,6 +80,25 @@ Add an entry to `data/tools.ts` (include a `screenshot` under `public/shots/`,
 720px wide, named by slug). The tool page and the homepage grid update
 automatically, as do the stats.
 
+## Storefront analytics
+
+Add `classroomtools.io` in Umami Cloud. Set the GitHub Actions repository
+variable `UMAMI_WEBSITE_ID` to its public website ID and rebuild. For a manual
+build, set `NEXT_PUBLIC_UMAMI_WEBSITE_ID` before running `npm run build`.
+With no ID the tracker stays off. Removing the variable and rebuilding disables
+it. No API key is needed.
+
+In Umami's Events report, select `tool_preview` or `tool_open` and break down
+by `tool` (display name), `slug` (stable identifier) or `placement` (featured,
+list, preview, detail). Open counts clicks on app links. A visitor can skip
+the preview, and the destination may fail to load. Exclude direct opens when
+measuring preview conversion by filtering Open to the preview placement.
+
+Pageviews cover the index and tool detail pages on the production domains.
+Queries, fragments and referrer paths are removed. The standalone apps have
+no tracker. To verify, preview one tool and open it from the dialog. Expect
+one preview and one Open with matching slugs. A GitHub link should send neither.
+
 ## Deployment
 
 Pushes to `main` deploy automatically via Cloudflare Pages.

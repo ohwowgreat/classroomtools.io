@@ -15,6 +15,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+        env:
+          NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
       - name: Bind public Painting Notes storage
         run: node scripts/prepare-pages-deploy.mjs
       - name: Deploy (production on main, preview on other branches)

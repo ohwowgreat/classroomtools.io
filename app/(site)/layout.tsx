@@ -1,9 +1,12 @@
 import Link from 'next/link'
 import Mark from '@/components/Mark'
+import StorefrontAnalytics from '@/components/StorefrontAnalytics'
+import { getTools } from '@/data/tools'
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen flex flex-col">
+      <StorefrontAnalytics slugs={getTools().map(tool => tool.slug)} />
       <a className="index-skip" href="#main">Skip to content</a>
       <header className="index-header">
         <nav className="index-wrap index-nav" aria-label="Main navigation">
