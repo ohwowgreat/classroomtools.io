@@ -47,7 +47,8 @@ Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
 - **Type** is the device's own font in light, regular and medium. A serif is
   only for texts students read.
 - **Every tool has a dark mode** that follows the device's setting, with the same
-  layout and the dark colors below. Scene Notes is always dark.
+  layout and the dark colors below. Scene Notes is always dark, and the homepage
+  is always light.
 - **The homepage keeps its four groups**, described below. In these mockups the
   Cadence section is pale violet instead of a solid color.
 
