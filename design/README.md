@@ -12,9 +12,9 @@ grew out of the Reflow app, after an earlier round was rejected as bold and
 garish: keep it elegant and restrained. The approval came with two notes, "a
 tiny bit more color and shading" and "distinguish sections a little bit
 better". After the second round: "tone down or remove the drop shadows" and
-"a bit more color, maybe some shaded sections or section headers". The third
-round answers all four and is waiting for review. These are mockups only; no app
-has been changed yet.
+"a bit more color, maybe some shaded sections or section headers". After the
+third: "go a little lighter". The fourth round, with the colors below, is
+waiting for review. These are mockups only; no app has been changed yet.
 
 Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
 
@@ -28,7 +28,7 @@ Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
 - **Each homepage group lends its tools a soft color:** blue for looking at
   images, amber for reading and watching, green for exams, violet for planning.
   It shades the section headers, and more lightly the top bar and side panels.
-  The working area stays neutral, and the ground behind artworks has no group color.
+  The working area and the ground behind artworks stay neutral.
 - **Shading can carry meaning, always with a word.** In ExamLock a question's
   header turns green and says "Answered".
 - **Labels are pale tints with darker text**, always with a word.
@@ -51,14 +51,14 @@ Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
 
 | Group color | Header | Header text | Bar and side panels | Homepage panel |
 | --- | --- | --- | --- | --- |
-| Blue | `#dee7f6` | `#2a4f87` | `#eff4fb` | `#e2eaf8` |
-| Amber | `#f6ead2` | `#6b4910` | `#fcf7ec` | `#f8eeda` |
-| Green | `#dbebe1` | `#2b5a40` | `#eff7f2` | `#e0eee5` |
-| Violet | `#e5e0f4` | `#4f4389` | `#f4f1fb` | `#eae5f6` |
-| Blue, dark | `#222b3b` | `#b4cdf1` | `#181b22` | `#1c2230` |
-| Amber, dark | `#2e291f` | `#ebcb93` | `#191816` | `#24211b` |
-| Green, dark | `#1f2f27` | `#acd9be` | `#161b18` | `#1b2621` |
-| Violet, dark | `#2a2640` | `#cbc2ec` | `#1a1922` | `#221f32` |
+| Blue | `#e8eef9` | `#2a4f87` | `#f4f7fc` | `#e7eefa` |
+| Amber | `#f9f0df` | `#6b4910` | `#fdfaf3` | `#f9f2e2` |
+| Green | `#e5f1e9` | `#2b5a40` | `#f4f9f6` | `#e6f1ea` |
+| Violet | `#ede9f8` | `#4f4389` | `#f8f6fc` | `#eeeaf8` |
+| Blue, dark | `#202835` | `#b4cdf1` | `#17191f` | `#1c2230` |
+| Amber, dark | `#29261f` | `#ebcb93` | `#181716` | `#24211b` |
+| Green, dark | `#1e2a25` | `#acd9be` | `#161917` | `#1b2621` |
+| Violet, dark | `#262438` | `#cbc2ec` | `#18181f` | `#221f32` |
 
 ## Approved homepage: by what you are doing (28 December 2026)
 
