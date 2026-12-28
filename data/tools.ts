@@ -85,9 +85,9 @@ export const tools: Tool[] = [
   {
     slug: 'lms',
     name: 'Cadence LMS',
-    tagline: 'A learning management system built around the research',
+    tagline: 'One place to run a course and bring these tools together',
     description:
-      'A lightweight LMS designed to support the instructional models at the centre of the Teaching After the Feed research. Built to make the structure of a course visible and navigable: what students have seen, what they return to, what comes next. Designed for depth over novelty.',
+      'A lightweight LMS that can combine the tools on this site into one course. Built to make the structure of a course visible and navigable: what students have seen, what they return to, what comes next. Designed for depth over novelty.',
     researchModel: 'both',
     researchNote:
       'The LMS as a structural argument: the interface embodies the research rather than sitting beside it. Course architecture shapes whether students encounter the feed model or the archive model.',
