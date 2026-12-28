@@ -14,7 +14,11 @@ tiny bit more color and shading" and "distinguish sections a little bit
 better". After the second round: "tone down or remove the drop shadows" and
 "a bit more color, maybe some shaded sections or section headers". After the
 third: "go a little lighter". The fourth round, with the colors below, is
-waiting for review. These are mockups only; no app has been changed yet.
+approved, with one change: Curate goes back to plain white.
+
+**On hold.** These are mockups only, and no app has been changed. Other work on
+the tools is still in progress; do not start applying this until the owner says
+that work is finished.
 
 Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
 
@@ -29,6 +33,8 @@ Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
   images, amber for reading and watching, green for exams, violet for planning.
   It shades the section headers, and more lightly the top bar and side panels.
   The working area and the ground behind artworks stay neutral.
+- **Curate stays white:** bar, page, search area and "Your room", with grey
+  hairlines between them. Only its homepage group is blue.
 - **Shading can carry meaning, always with a word.** In ExamLock a question's
   header turns green and says "Answered".
 - **Labels are pale tints with darker text**, always with a word.
