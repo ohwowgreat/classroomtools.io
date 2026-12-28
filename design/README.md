@@ -14,8 +14,8 @@ tiny bit more color and shading" and "distinguish sections a little bit
 better". After the second round: "tone down or remove the drop shadows" and
 "a bit more color, maybe some shaded sections or section headers". After the
 third: "go a little lighter". The fourth round, with the colors below, is
-approved, with one change: Curate goes back to plain white, with no border or
-rule lines.
+approved, with two additions: Curate goes back to plain white, with no lines
+and no rounded corners, and every tool has a dark mode.
 
 **On hold.** These are mockups only, and no app has been changed. Other work on
 the tools is still in progress; do not start applying this until the owner says
@@ -34,10 +34,11 @@ Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
   images, amber for reading and watching, green for exams, violet for planning.
   It shades the section headers, and more lightly the top bar and side panels.
   The working area and the ground behind artworks stay neutral.
-- **Curate stays white, with no lines:** no rules between the bar, search area,
-  works and "Your room", and no outlines around works or controls. Space does
-  the separating, and controls have a soft grey fill. Only its homepage group is
-  blue.
+- **Curate stays white, with no lines and no rounded corners:** no rules between
+  the bar, search area, works and "Your room", no outlines around works or
+  controls, and square corners on everything. Space does the separating, and
+  controls have a soft grey fill. In dark it is the plain dark page color. Only
+  its homepage group is blue.
 - **Shading can carry meaning, always with a word.** In ExamLock a question's
   header turns green and says "Answered".
 - **Labels are pale tints with darker text**, always with a word.
@@ -45,7 +46,8 @@ Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
   decorative gradients.
 - **Type** is the device's own font in light, regular and medium. A serif is
   only for texts students read.
-- **Scene Notes is always dark.** Other tools follow the device's setting.
+- **Every tool has a dark mode** that follows the device's setting, with the same
+  layout and the dark colors below. Scene Notes is always dark.
 - **The homepage keeps its four groups**, described below. In these mockups the
   Cadence section is pale violet instead of a solid color.
 
