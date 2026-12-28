@@ -5,6 +5,48 @@ Goal: make classroomtools.io read as one family with Reflow
 Cadence design system, and make the site marketable with real product
 screenshots.
 
+## Approved direction for every tool: one quiet family (28 December 2026)
+
+This is the direction to build on for the homepage and all eleven tools. It
+grew out of the Reflow app, after an earlier round was rejected as bold and
+garish: keep it elegant and restrained. The approval came with two notes, "a
+tiny bit more color and shading" and "distinguish sections a little bit
+better". The second round of mockups answers both and is waiting for review.
+These are mockups only; no app has been changed yet.
+
+Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
+
+- **One bar everywhere.** Tool symbol and name, a divider, what is open, then
+  actions on the right. Navigation goes in a left sidebar, notes and details in
+  a right panel.
+- **At most one filled button per screen.** The strong blue is for the next step
+  and for whatever is selected.
+- **Sections are white cards** with a fine outline, a very soft shadow and a
+  lightly shaded title strip. The page sits a shade below them, and side panels
+  a shade below that.
+- **Each homepage group lends its tools a soft color:** blue for looking at
+  images, amber for reading and watching, green for exams, violet for planning.
+  Inside a tool it sits in the small square behind the symbol, with at most one
+  or two quiet echoes, such as Close Reader's question strip.
+- **Labels are pale tints with darker text**, always with a word.
+- **The strongest color comes from the artworks.** No solid color grounds, no
+  decorative gradients, no heavy shadows.
+- **Type** is the device's own font in light, regular and medium. A serif is
+  only for texts students read.
+- **Scene Notes is always dark.** Other tools follow the device's setting.
+- **The homepage keeps its four groups**, described below. In these mockups the
+  Cadence section is white instead of a solid color.
+
+| Part | Light | Dark |
+| --- | --- | --- |
+| Card | `#ffffff` | `#1b1d21` |
+| Page | `#f4f6f9` | `#131417` |
+| Side panel | `#eceff4` | `#17181c` |
+| Behind pictures | `#e9ecf2` | `#0e0f12` |
+| Text | `#1c1f26` | `#f1f2f5` |
+| Second text | `#50555f` | `#b0b4bd` |
+| Blue | `#3866b8` | `#88aaec` |
+
 ## Approved homepage: by what you are doing (28 December 2026)
 
 Doğan chose this over a refined index and a wall of screenshots. It replaces
