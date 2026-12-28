@@ -92,7 +92,7 @@ export const tools: Tool[] = [
     researchNote:
       'The LMS as a structural argument: the interface embodies the research rather than sitting beside it. Course architecture shapes whether students encounter the feed model or the archive model.',
     externalUrl: 'https://lms.classroomtools.io',
-    status: 'testing',
+    status: 'live',
     category: 'research',
     screenshot: '/shots/lms.jpg',
     screenshotLg: '/shots/lms-lg.jpg',
