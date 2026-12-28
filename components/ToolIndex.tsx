@@ -1,10 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type { MouseEvent, ReactNode } from 'react'
 import Link from 'next/link'
 import { toolEvent } from '@/lib/toolAnalytics'
+import { mailto } from '@/lib/contact'
 import { featuredSlug, groupTools } from '@/lib/toolGroups'
+import CadenceFeatures from './CadenceFeatures'
 import type { Tool, ToolStatus } from '@/data/tools'
 import styles from './ToolIndex.module.css'
 
@@ -79,19 +82,22 @@ function PreviewDialog({ preview, onClose }: { preview: Preview | null; onClose:
 
 function Feature({ tool, onPreview }: { tool: Tool; onPreview: OnPreview }) {
   return <section className={styles.feature} id="cadence" aria-labelledby="feature-title">
-    <div className={`index-wrap ${styles.featureInner}`}>
-      <div className={styles.featureCopy}>
-        <h2 id="feature-title">Bring it all together in Cadence.</h2>
-        <p>Every tool here works on its own. {tool.name} can combine them into one course, and keeps its structure visible: what students have seen, what they return to, and what comes next.</p>
-        <div className={styles.featureActions}>
-          <a {...toolEvent('tool_open', tool, 'featured')} className={styles.button} href={tool.externalUrl} target="_blank" rel="noopener noreferrer">Open Cadence <Arrow /></a>
-          <Link className={styles.textLink} href={`/${tool.slug}`}>About Cadence <span aria-hidden="true">→</span></Link>
+    <div className="index-wrap">
+      <div className={styles.featureTop}>
+        <div className={styles.featureCopy}>
+          <h2 id="feature-title">Then bring it all together in Cadence.</h2>
+          <p>{tool.name} is one system for the whole school: everything you expect from an LMS, with timetabling, an app store and AI connections built in. Start with a single tool from this page, and move the rest of your school when you are ready.</p>
+          <div className={styles.featureActions}>
+            <a {...toolEvent('tool_open', tool, 'featured')} className={styles.button} href={tool.externalUrl} target="_blank" rel="noopener noreferrer">Open Cadence <Arrow /></a>
+            <a className={styles.textLink} href={mailto('Cadence for our school')}>Ask about your school</a>
+          </div>
+          {statusLabel[tool.status] ? <p className={styles.featureStatus}>Currently in {statusLabel[tool.status].toLowerCase()}.</p> : null}
         </div>
-        {statusLabel[tool.status] ? <p className={styles.featureStatus}>Currently in {statusLabel[tool.status].toLowerCase()}.</p> : null}
+        <button {...toolEvent('tool_preview', tool, 'featured')} className={`${styles.picture} ${styles.featureImage}`} type="button" aria-label={`Preview ${tool.name}`} onClick={event => onPreview(tool, event)}>
+          <ToolImage tool={tool} />
+        </button>
       </div>
-      <button {...toolEvent('tool_preview', tool, 'featured')} className={`${styles.picture} ${styles.featureImage}`} type="button" aria-label={`Preview ${tool.name}`} onClick={event => onPreview(tool, event)}>
-        <ToolImage tool={tool} eager />
-      </button>
+      <CadenceFeatures className={styles.featureList} />
     </div>
   </section>
 }
@@ -124,6 +130,15 @@ export default function ToolIndex({ tools, children }: { tools: Tool[]; children
     // Names first, then taglines, so "exam" is not led by a description that says "example".
     .map(tool => ({ tool, rank: [tool.name, tool.tagline, tool.description].findIndex(text => text.toLocaleLowerCase().includes(query)) }))
     .filter(match => match.rank >= 0).sort((a, b) => a.rank - b.rank).map(match => match.tool)
+  // A menu link to a section must work mid-search, when the sections are not on the page.
+  useEffect(() => {
+    const leaveSearch = (event: globalThis.MouseEvent) => {
+      if ((event.target as Element).closest?.('a[href*="#"]')) flushSync(() => setSearch(''))
+    }
+    document.addEventListener('click', leaveSearch, true)
+    return () => document.removeEventListener('click', leaveSearch, true)
+  }, [])
+
   useEffect(() => {
     function shortcut(event: globalThis.KeyboardEvent) {
       const target = event.target
@@ -139,21 +154,33 @@ export default function ToolIndex({ tools, children }: { tools: Tool[]; children
   const openPreview: OnPreview = (tool, event) => setPreview({ tool, pointer: event.detail > 0, trigger: event.currentTarget })
 
   return <>
-    <section className={`index-wrap ${styles.hero}`} id="tools">
-      {children}
-      <div className={styles.find}>
-        <nav className={styles.jumps} aria-label="Find a tool by what you are doing">
-          {groups.map(group => <a key={group.id} href={`#${group.id}`} data-group={group.id} onClick={() => setSearch('')}>{group.title}</a>)}
-        </nav>
-        <label className={styles.search}>
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8" stroke="currentColor" strokeWidth="1.5" /><path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
-          <input ref={searchInput} type="search" placeholder="Search tools" aria-label="Search tools" aria-keyshortcuts="/" value={search} onChange={event => setSearch(event.target.value)}
-            onKeyDown={event => { if (event.key === 'Escape') { setSearch(''); event.currentTarget.blur() } }} />
-        </label>
+    <section className={styles.hero} id="tools" data-searching={query ? true : undefined}>
+      <div className="index-wrap">
+        {children}
+        <div className={styles.doors}>
+          <div className={styles.lesson}>
+            <h2>For your next lesson</h2>
+            <p>Free classroom tools. Search, or choose what you are doing.</p>
+            <label className={styles.search}>
+              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.7" cy="8.7" r="5.8" stroke="currentColor" strokeWidth="1.5" /><path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>
+              <input ref={searchInput} type="search" placeholder="Search tools" aria-label="Search tools" aria-keyshortcuts="/" value={search} onChange={event => setSearch(event.target.value)}
+                onKeyDown={event => { if (event.key === 'Escape') { setSearch(''); event.currentTarget.blur() } }} />
+            </label>
+            <nav className={styles.jumps} aria-label="Find a tool by what you are doing">
+              {groups.map(group => <a key={group.id} href={`#${group.id}`} data-group={group.id}>{group.title}</a>)}
+            </nav>
+          </div>
+          {featured ? <div className={styles.school}>
+            <h2>For your whole school</h2>
+            <p>Cadence is a full LMS with timetabling and its own app store.</p>
+            <a className={styles.button} href="#cadence">See what Cadence does</a>
+            <div className={styles.schoolImage} aria-hidden="true"><ToolImage tool={featured} eager /></div>
+          </div> : null}
+        </div>
+        <output className={query ? styles.resultCount : styles.srOnly} aria-live="polite">
+          {!query ? '' : `${found.length} ${found.length === 1 ? 'tool' : 'tools'}`}
+        </output>
       </div>
-      <output className={query ? styles.resultCount : styles.srOnly} aria-live="polite">
-        {!query ? '' : `${found.length} ${found.length === 1 ? 'tool' : 'tools'}`}
-      </output>
     </section>
     {query ? <section className={styles.results} aria-label="Search results">
       <div className="index-wrap">
@@ -164,15 +191,18 @@ export default function ToolIndex({ tools, children }: { tools: Tool[]; children
           </div>}
       </div>
     </section> : <>
-      {featured ? <Feature tool={featured} onPreview={openPreview} /> : null}
       {groups.map(group => <section key={group.id} className={styles.band} id={group.id} data-group={group.id} aria-labelledby={`${group.id}-title`}>
         <div className={`index-wrap ${styles.bandInner}`}>
-          <h2 id={`${group.id}-title`}>{group.title}</h2>
+          <div className={styles.bandCopy}>
+            <h2 id={`${group.id}-title`}>{group.title}</h2>
+            {group.promise ? <p>{group.promise}</p> : null}
+          </div>
           <div className={group.tools.length === 1 ? styles.solo : styles.set}>
             {group.tools.map(tool => <ToolCard key={tool.slug} tool={tool} onPreview={openPreview} describe={group.tools.length === 1} />)}
           </div>
         </div>
       </section>)}
+      {featured ? <Feature tool={featured} onPreview={openPreview} /> : null}
     </>}
     <PreviewDialog preview={preview} onClose={() => setPreview(null)} />
   </>

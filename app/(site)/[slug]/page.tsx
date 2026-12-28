@@ -2,9 +2,10 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { toolEvent } from '@/lib/toolAnalytics'
-import { groupOf, groupTools } from '@/lib/toolGroups'
+import { featuredSlug, groupOf, groupTools } from '@/lib/toolGroups'
 import { getTools, getTool } from '@/data/tools'
 import { ToolStatus, ToolScreenshot } from '@/components/ToolMeta'
+import CadenceFeatures from '@/components/CadenceFeatures'
 import FeedbackForm from '@/components/FeedbackForm'
 import styles from '@/components/ContentPages.module.css'
 
@@ -55,6 +56,11 @@ export default async function ToolPage({ params }: Props) {
         </div>
         <div className={styles.toolVisual}><ToolScreenshot tool={tool} /></div>
       </section>
+
+      {tool.slug === featuredSlug ? <section className={styles.section} aria-labelledby="features-title">
+        <div className={styles.sectionHeading}><h2 id="features-title">Built to run a school</h2></div>
+        <CadenceFeatures />
+      </section> : null}
 
       {related.length > 0 ? <section className={styles.section} aria-labelledby="related-title">
         <div className={styles.sectionHeading}>

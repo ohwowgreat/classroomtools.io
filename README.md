@@ -16,8 +16,9 @@ Tool cards and pages use real product screenshots from `public/shots/`,
 captured from each tool running with classroom-plausible content (see
 `design/README.md` for how).
 
-The homepage opens with search and four activity links, then a Cadence LMS
-feature, then the tools grouped by what a teacher is doing. Groups and the
+The homepage opens with two routes: search and four activity links for a lesson,
+and Cadence LMS for a school. The tools follow, grouped by what a teacher is
+doing, and the full Cadence section closes the page. Groups and the
 featured tool are set in `lib/toolGroups.ts`; a tool added to `data/tools.ts`
 without a group appears under **More tools**. Searching replaces the sections
 with results, and `/` focuses search. Previews use native dialogs with Escape

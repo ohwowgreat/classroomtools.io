@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { mailto } from '@/lib/contact'
 import styles from './FeedbackForm.module.css'
 
 interface Props {
@@ -15,9 +16,7 @@ export default function FeedbackForm({ githubRepo, suggestOnly = false }: Props)
   const [body, setBody] = useState('')
 
   function buildEmailHref() {
-    const subject = encodeURIComponent(`[${type === 'bug' ? 'Bug' : 'Feature'}] ${title.trim()}`)
-    const bodyText = encodeURIComponent(body.trim() || '(no additional context)')
-    return `mailto:dogan.arslanoglu@bnds.cn?subject=${subject}&body=${bodyText}`
+    return mailto(`[${type === 'bug' ? 'Bug' : 'Feature'}] ${title.trim()}`, body.trim() || '(no additional context)')
   }
 
   function handleEmail(e: React.FormEvent) {

@@ -7,14 +7,14 @@ export default function HomePage() {
   return (
     <div className={styles.home}>
       <ToolIndex tools={getTools()}>
-        <h1>Built in a real classroom. <span>Shared with yours.</span></h1>
-        <p>Free classroom tools. Every one began as a real classroom problem.</p>
+        <h1>Tools for your next lesson. <span>An LMS for your whole school.</span></h1>
+        <p>Built in a real classroom, to solve real classroom problems.</p>
       </ToolIndex>
       <section className={styles.suggest} id="suggest" aria-labelledby="suggest-title">
         <div className={`index-wrap ${styles.suggestInner}`}>
           <div>
             <h2 id="suggest-title">Suggest a tool</h2>
-            <p>Describe something that feels broken, repetitive, or missing. Not every idea becomes a tool, but every idea is read.</p>
+            <p>What slows your lessons down? Every tool here started with a question like that. Not every idea becomes a tool, but every idea is read.</p>
           </div>
           <FeedbackForm githubRepo="ohwowgreat/classroomtools.io" suggestOnly />
         </div>
