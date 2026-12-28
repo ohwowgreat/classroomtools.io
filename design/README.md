@@ -5,7 +5,20 @@ Goal: make classroomtools.io read as one family with Reflow
 Cadence design system, and make the site marketable with real product
 screenshots.
 
-## Approved homepage: Index and Spotlight (15 November 2026)
+## Approved homepage: by what you are doing (28 December 2026)
+
+Doğan chose this over a refined index and a wall of screenshots. It replaces
+Index and Spotlight on the homepage and keeps its palette, type and dialogs.
+
+- Four tinted sections group the tools by classroom activity.
+- Cadence LMS has the only solid color section, above the groups, because it can
+  combine the other tools.
+- The research angle is retired from the homepage, navigation, tool pages and
+  page descriptions. `/research` forwards to the homepage. The research fields
+  in `data/tools.ts` are unchanged but no longer shown.
+- `tool_preview` and `tool_open` keep their names, properties and placements.
+
+## Earlier homepage: Index and Spotlight (15 November 2026)
 
 Doğan selected Index and Spotlight from the Emil Design Engineering studies.
 The homepage now uses its split hero, compact searchable rows and sticky

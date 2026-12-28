@@ -4,11 +4,11 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'classroomtools.io',
   description:
-    'Free classroom tools built from Teaching After the Feed, an action research project on how students learn in algorithmic culture.',
+    'Free classroom tools for looking at images, close reading, exams and course planning. Every one began as a real classroom problem.',
   openGraph: {
     title: 'classroomtools.io',
     description:
-      'Free classroom tools built from Teaching After the Feed, an action research project on teaching in algorithmic culture.',
+      'Free classroom tools for looking at images, close reading, exams and course planning. Every one began as a real classroom problem.',
     url: 'https://classroomtools.io',
     siteName: 'classroomtools.io',
     type: 'website',

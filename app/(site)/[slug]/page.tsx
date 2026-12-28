@@ -2,8 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { toolEvent } from '@/lib/toolAnalytics'
+import { groupOf, groupTools } from '@/lib/toolGroups'
 import { getTools, getTool } from '@/data/tools'
-import { ToolStatus, ToolModel, ToolScreenshot } from '@/components/ToolMeta'
+import { ToolStatus, ToolScreenshot } from '@/components/ToolMeta'
 import FeedbackForm from '@/components/FeedbackForm'
 import styles from '@/components/ContentPages.module.css'
 
@@ -27,14 +28,12 @@ export default async function ToolPage({ params }: Props) {
   const tool = getTool(slug)
   if (!tool) notFound()
 
-  const related = getTools()
-    .filter((t) => t.slug !== tool.slug && t.screenshot)
-    .sort((a, b) => {
-      const score = (t: typeof tool) =>
-        (t.researchModel === tool.researchModel ? 2 : 0) + (t.category === tool.category ? 1 : 0)
-      return score(b) - score(a)
-    })
-    .slice(0, 3)
+  const group = groupOf(tool.slug)
+  const others = groupTools(getTools()).flatMap((g) => g.tools).filter((t) => t.slug !== tool.slug && t.screenshot)
+  const related = [
+    ...others.filter((t) => groupOf(t.slug) === group),
+    ...others.filter((t) => groupOf(t.slug) !== group),
+  ].slice(0, 3)
   const domain = tool.externalUrl?.replace(/^https?:\/\//, '').replace(/\/$/, '')
 
   return (
@@ -44,7 +43,7 @@ export default async function ToolPage({ params }: Props) {
       </nav>
       <section className={styles.toolHero} aria-labelledby="tool-title">
         <div className={styles.toolCopy}>
-          <div className={styles.meta}><ToolStatus tool={tool} /><ToolModel tool={tool} /></div>
+          <div className={styles.meta}><ToolStatus tool={tool} /></div>
           <h1 id="tool-title">{tool.name}</h1>
           <p className={styles.toolTagline}>{tool.tagline}</p>
           <p className={styles.toolDescription}>{tool.description}</p>
@@ -57,14 +56,6 @@ export default async function ToolPage({ params }: Props) {
         <div className={styles.toolVisual}><ToolScreenshot tool={tool} /></div>
       </section>
 
-      <section className={`${styles.section} ${styles.connection}`} aria-labelledby="connection-title">
-        <div><p className={styles.context}>Teaching After the Feed</p><h2 id="connection-title">Research connection</h2></div>
-        <div className={styles.connectionCopy}>
-          <p>{tool.researchNote}</p>
-          <Link className={styles.textLink} href="/research">Read the research <span aria-hidden="true">→</span></Link>
-        </div>
-      </section>
-
       {related.length > 0 ? <section className={styles.section} aria-labelledby="related-title">
         <div className={styles.sectionHeading}>
           <h2 id="related-title">Related tools</h2>
@@ -74,7 +65,7 @@ export default async function ToolPage({ params }: Props) {
           {related.map(item => <Link key={item.slug} href={`/${item.slug}`} className={styles.relatedRow}>
             <div className={styles.relatedImage}><ToolScreenshot tool={item} lazy /></div>
             <div className={styles.relatedCopy}><h3>{item.name}</h3><p>{item.tagline}</p></div>
-            <div className={styles.relatedMeta}><ToolStatus tool={item} /><ToolModel tool={item} /></div>
+            <div className={styles.relatedMeta}><ToolStatus tool={item} /></div>
             <span className={styles.relatedArrow} aria-hidden="true">→</span>
           </Link>)}
         </div>
