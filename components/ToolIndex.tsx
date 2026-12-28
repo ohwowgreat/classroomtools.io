@@ -86,7 +86,7 @@ function Feature({ tool, onPreview }: { tool: Tool; onPreview: OnPreview }) {
       <div className={styles.featureTop}>
         <div className={styles.featureCopy}>
           <h2 id="feature-title">Then bring it all together in Cadence.</h2>
-          <p>{tool.name} is one system for the whole school: everything you expect from an LMS, with timetabling, an app store and AI connections built in. Start with a single tool from this page, and move the rest of your school when you are ready.</p>
+          <p>{tool.name} is one system for the whole school: everything you expect from an LMS, with timetabling, an app store and AI connections built in. It is free for whole schools, so you can start with a single tool from this page and move the rest when you are ready.</p>
           <div className={styles.featureActions}>
             <a {...toolEvent('tool_open', tool, 'featured')} className={styles.button} href={tool.externalUrl} target="_blank" rel="noopener noreferrer">Open Cadence <Arrow /></a>
             <a className={styles.textLink} href={mailto('Cadence for our school')}>Ask about your school</a>
@@ -172,7 +172,7 @@ export default function ToolIndex({ tools, children }: { tools: Tool[]; children
           </div>
           {featured ? <div className={styles.school}>
             <h2>For your whole school</h2>
-            <p>Cadence is a full LMS with timetabling and its own app store.</p>
+            <p>Cadence is a full LMS with timetabling and its own app store. Free for schools.</p>
             <a className={styles.button} href="#cadence">See what Cadence does</a>
             <div className={styles.schoolImage} aria-hidden="true"><ToolImage tool={featured} eager /></div>
           </div> : null}

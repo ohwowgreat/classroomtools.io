@@ -4,11 +4,11 @@ import './globals.css'
 export const metadata: Metadata = {
   title: 'Classroom tools and an LMS for your whole school | classroomtools.io',
   description:
-    'Free classroom tools for looking at images, close reading, exams and course planning, and Cadence, one LMS for the whole school.',
+    'Free classroom tools for looking at images, close reading, exams and course planning, and Cadence, a free LMS for the whole school.',
   openGraph: {
     title: 'classroomtools.io',
     description:
-      'Free classroom tools for looking at images, close reading, exams and course planning, and Cadence, one LMS for the whole school.',
+      'Free classroom tools for looking at images, close reading, exams and course planning, and Cadence, a free LMS for the whole school.',
     url: 'https://classroomtools.io',
     siteName: 'classroomtools.io',
     type: 'website',
