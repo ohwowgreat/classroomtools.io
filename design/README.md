@@ -11,8 +11,10 @@ This is the direction to build on for the homepage and all eleven tools. It
 grew out of the Reflow app, after an earlier round was rejected as bold and
 garish: keep it elegant and restrained. The approval came with two notes, "a
 tiny bit more color and shading" and "distinguish sections a little bit
-better". The second round of mockups answers both and is waiting for review.
-These are mockups only; no app has been changed yet.
+better". After the second round: "tone down or remove the drop shadows" and
+"a bit more color, maybe some shaded sections or section headers". The third
+round answers all four and is waiting for review. These are mockups only; no app
+has been changed yet.
 
 Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
 
@@ -21,31 +23,42 @@ Mockups (private link): https://claude.ai/artifact/AjJR7jiw5Qen1R5w2Nt5wh
   a right panel.
 - **At most one filled button per screen.** The strong blue is for the next step
   and for whatever is selected.
-- **Sections are white cards** with a fine outline, a very soft shadow and a
-  lightly shaded title strip. The page sits a shade below them, and side panels
-  a shade below that.
+- **Sections are white cards** with a fine outline and a shaded header strip.
+  No drop shadows anywhere; outlines and shading do the separating.
 - **Each homepage group lends its tools a soft color:** blue for looking at
   images, amber for reading and watching, green for exams, violet for planning.
-  Inside a tool it sits in the small square behind the symbol, with at most one
-  or two quiet echoes, such as Close Reader's question strip.
+  It shades the section headers, and more lightly the top bar and side panels.
+  The working area stays neutral, and the ground behind artworks has no group color.
+- **Shading can carry meaning, always with a word.** In ExamLock a question's
+  header turns green and says "Answered".
 - **Labels are pale tints with darker text**, always with a word.
-- **The strongest color comes from the artworks.** No solid color grounds, no
-  decorative gradients, no heavy shadows.
+- **The strongest color comes from the artworks.** No solid color grounds and no
+  decorative gradients.
 - **Type** is the device's own font in light, regular and medium. A serif is
   only for texts students read.
 - **Scene Notes is always dark.** Other tools follow the device's setting.
 - **The homepage keeps its four groups**, described below. In these mockups the
-  Cadence section is white instead of a solid color.
+  Cadence section is pale violet instead of a solid color.
 
 | Part | Light | Dark |
 | --- | --- | --- |
 | Card | `#ffffff` | `#1b1d21` |
-| Page | `#f4f6f9` | `#131417` |
-| Side panel | `#eceff4` | `#17181c` |
+| Page | `#f7f8fa` | `#131417` |
 | Behind pictures | `#e9ecf2` | `#0e0f12` |
 | Text | `#1c1f26` | `#f1f2f5` |
 | Second text | `#50555f` | `#b0b4bd` |
 | Blue | `#3866b8` | `#88aaec` |
+
+| Group color | Header | Header text | Bar and side panels | Homepage panel |
+| --- | --- | --- | --- | --- |
+| Blue | `#dee7f6` | `#2a4f87` | `#eff4fb` | `#e2eaf8` |
+| Amber | `#f6ead2` | `#6b4910` | `#fcf7ec` | `#f8eeda` |
+| Green | `#dbebe1` | `#2b5a40` | `#eff7f2` | `#e0eee5` |
+| Violet | `#e5e0f4` | `#4f4389` | `#f4f1fb` | `#eae5f6` |
+| Blue, dark | `#222b3b` | `#b4cdf1` | `#181b22` | `#1c2230` |
+| Amber, dark | `#2e291f` | `#ebcb93` | `#191816` | `#24211b` |
+| Green, dark | `#1f2f27` | `#acd9be` | `#161b18` | `#1b2621` |
+| Violet, dark | `#2a2640` | `#cbc2ec` | `#1a1922` | `#221f32` |
 
 ## Approved homepage: by what you are doing (28 December 2026)
 
