@@ -1,16 +1,9 @@
 import type { Tool } from '@/data/tools'
-import { researchModelLabel } from '@/data/tools'
 import styles from './ContentPages.module.css'
 
 export function ToolStatus({ tool }: { tool: Tool }) {
   const label = { live: 'Live', testing: 'Testing', 'coming-soon': 'In development' }[tool.status]
   return <span className={`${styles.status} ${styles[`status-${tool.status}`]}`}><i aria-hidden="true" />{label}</span>
-}
-
-export function ToolModel({ tool }: { tool: Tool }) {
-  return <span className={`${styles.model} ${styles[`model-${tool.category === 'education' ? 'practical' : tool.researchModel}`]}`}>
-    {tool.category === 'education' ? 'Classroom infrastructure' : researchModelLabel[tool.researchModel]}
-  </span>
 }
 
 export function ToolScreenshot({ tool, lazy = false }: { tool: Tool; lazy?: boolean }) {

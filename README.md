@@ -1,6 +1,6 @@
 # classroomtools.io
 
-A showcase site for classroom tools built from [Teaching After the Feed](https://classroomtools.io/research) — an action research project comparing two instructional models for teaching in algorithmic culture.
+A showcase site for free classroom tools, each built from a real classroom problem.
 
 ## Design
 
@@ -16,31 +16,27 @@ Tool cards and pages use real product screenshots from `public/shots/`,
 captured from each tool running with classroom-plausible content (see
 `design/README.md` for how).
 
-The homepage follows the approved **Index and Spotlight** study: a searchable
-tool index beside a sticky feature panel for Cadence LMS, Reflow and
-Constellation Board. The panel moves above the list on smaller screens. Its
-tabs support arrow keys, Home and End; `/` focuses search. Full-size previews
-use native dialogs with Escape and focus return. Repeated keyboard actions
-are immediate, and reduced-motion preferences remove motion. Homepage styles
-live in `components/ToolIndex.module.css`; shared colors remain in
-`app/globals.css`.
+The homepage opens with two routes: search and four activity links for a lesson,
+and Cadence LMS for a school. The tools follow, grouped by what a teacher is
+doing, and the full Cadence section closes the page. Groups and the
+featured tool are set in `lib/toolGroups.ts`; a tool added to `data/tools.ts`
+without a group appears under **More tools**. Searching replaces the sections
+with results, and `/` focuses search. Previews use native dialogs with Escape
+and focus return. Homepage styles live in `components/ToolIndex.module.css`;
+shared colors, including the section tints, are in `app/globals.css`.
 
-Individual tool pages and the research page use the same visual system through
-`components/ContentPages.module.css`. Tool pages pair the product overview with
-its screenshot, followed by the research connection and compact related-tool
-rows. The research page retains the full text and adds section links. Shared
-tool labels and screenshots live in `components/ToolMeta.tsx`; feedback forms
-use `components/FeedbackForm.module.css` throughout the site.
+Individual tool pages use the same visual system through
+`components/ContentPages.module.css`. They pair the product overview with its
+screenshot, followed by related tools from the same group. Shared status labels
+and screenshots live in `components/ToolMeta.tsx`; feedback forms use
+`components/FeedbackForm.module.css` throughout the site.
 
 ## Tools
 
-All tools are listed in `data/tools.ts` — currently eleven, spanning the two
-research models (teaching *with* and *against* the feed) plus classroom
-infrastructure. The tool page at `/[slug]` is generated automatically from
-that file.
+All tools are listed in `data/tools.ts` — currently eleven. The tool
+page at `/[slug]` is generated automatically from that file.
 
-Scene Notes and Painting Notes are additional classroom tools, included in
-the **Classroom infrastructure** filter.
+Scene Notes and Painting Notes are hosted in this repository.
 Both apps run publicly on classroomtools.io, with no account or password:
 
 - [Scene Notes](https://classroomtools.io/apps/scene-notes/) saves notebooks

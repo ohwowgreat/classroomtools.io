@@ -15,8 +15,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
             <span>classroomtools<span className="index-brand-suffix">.io</span></span>
           </Link>
           <div className="index-nav-links">
-            <Link href="/#tools">Tools</Link>
-            <Link href="/research">Research</Link>
+            <Link href="/#tools" className="index-tools">Tools</Link>
+            <Link href="/#cadence">Cadence</Link>
             <a href="https://github.com/ohwowgreat/classroomtools.io" target="_blank" rel="noopener noreferrer" className="index-github">GitHub <span aria-hidden="true">↗</span></a>
           </div>
           <Link href="/#suggest" className="index-nav-cta">Suggest a tool</Link>
@@ -24,10 +24,10 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       </header>
       <main className="flex-1" id="main">{children}</main>
       <footer className="index-wrap index-footer">
-        <p>Doğan Arslanoğlu <span aria-hidden="true">·</span> Built from real classroom work.</p>
+        <p>Doğan Arslanoğlu</p>
         <div>
           <Link href="/#tools">Tools</Link>
-          <Link href="/research">Research</Link>
+          <Link href="/#cadence">Cadence</Link>
           <a href="https://github.com/ohwowgreat/classroomtools.io" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </footer>

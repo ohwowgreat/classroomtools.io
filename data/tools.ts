@@ -85,14 +85,14 @@ export const tools: Tool[] = [
   {
     slug: 'lms',
     name: 'Cadence LMS',
-    tagline: 'A learning management system built around the research',
+    tagline: 'One LMS for your whole school',
     description:
-      'A lightweight LMS designed to support the instructional models at the centre of the Teaching After the Feed research. Built to make the structure of a course visible and navigable: what students have seen, what they return to, what comes next. Designed for depth over novelty.',
+      'Everything you expect from an LMS, with timetabling, an app store and MCP support for AI assistants built in. Plan courses, units and lessons, keep what needs attention in view, and bring your classroom tools together in one place. Students always know what they have seen, what to return to, and what comes next.',
     researchModel: 'both',
     researchNote:
       'The LMS as a structural argument: the interface embodies the research rather than sitting beside it. Course architecture shapes whether students encounter the feed model or the archive model.',
     externalUrl: 'https://lms.classroomtools.io',
-    status: 'testing',
+    status: 'live',
     category: 'research',
     screenshot: '/shots/lms.jpg',
     screenshotLg: '/shots/lms-lg.jpg',

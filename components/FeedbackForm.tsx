@@ -1,27 +1,31 @@
 'use client'
 
 import { useState } from 'react'
+import { mailto } from '@/lib/contact'
 import styles from './FeedbackForm.module.css'
 
 interface Props {
   githubRepo: string
-  defaultType?: 'feature' | 'bug'
+  /** The homepage only takes tool suggestions; tool pages also take bug reports. */
+  suggestOnly?: boolean
 }
 
-export default function FeedbackForm({ githubRepo, defaultType = 'feature' }: Props) {
-  const [type, setType] = useState<'feature' | 'bug'>(defaultType)
+export default function FeedbackForm({ githubRepo, suggestOnly = false }: Props) {
+  const [type, setType] = useState<'feature' | 'bug'>('feature')
   const [title, setTitle] = useState('')
   const [body, setBody] = useState('')
 
   function buildEmailHref() {
-    const subject = encodeURIComponent(`[${type === 'bug' ? 'Bug' : 'Feature'}] ${title.trim()}`)
-    const bodyText = encodeURIComponent(body.trim() || '(no additional context)')
-    return `mailto:dogan.arslanoglu@bnds.cn?subject=${subject}&body=${bodyText}`
+    return mailto(`[${type === 'bug' ? 'Bug' : 'Feature'}] ${title.trim()}`, body.trim() || '(no additional context)')
   }
 
-  function handleGitHub(e: React.FormEvent) {
+  function handleEmail(e: React.FormEvent) {
     e.preventDefault()
-    if (!title.trim()) return
+    if (title.trim()) window.location.href = buildEmailHref()
+  }
+
+  function handleGitHub(e: React.MouseEvent<HTMLButtonElement>) {
+    if (!e.currentTarget.form?.reportValidity() || !title.trim()) return
     const params = new URLSearchParams({
       title: title.trim(),
       body: body.trim(),
@@ -48,8 +52,8 @@ export default function FeedbackForm({ githubRepo, defaultType = 'feature' }: Pr
   }
 
   return (
-    <form onSubmit={handleGitHub} className={styles.form}>
-      <div className={styles.types} role="group" aria-label="Feedback type">
+    <form onSubmit={handleEmail} className={styles.form}>
+      {suggestOnly ? null : <div className={styles.types} role="group" aria-label="Feedback type">
         <button
           type="button"
           onClick={() => setType('feature')}
@@ -66,11 +70,11 @@ export default function FeedbackForm({ githubRepo, defaultType = 'feature' }: Pr
         >
           Bug report
         </button>
-      </div>
+      </div>}
 
       <div>
         <label className={styles.label} htmlFor="fb-title">
-          {type === 'bug' ? 'What went wrong?' : 'What would you like to see?'}
+          {suggestOnly ? 'What should the tool do?' : type === 'bug' ? 'What went wrong?' : 'What would you like to see?'}
         </label>
         <input
           id="fb-title"
@@ -78,35 +82,28 @@ export default function FeedbackForm({ githubRepo, defaultType = 'feature' }: Pr
           required
           value={title}
           onChange={(e) => setTitle(e.target.value)}
-          placeholder={placeholders[type].title}
+          placeholder={suggestOnly ? undefined : placeholders[type].title}
           className={styles.field}
         />
       </div>
 
       <div>
         <label className={styles.label} htmlFor="fb-body">
-          {type === 'bug' ? 'More detail' : 'Context'} (optional)
+          {suggestOnly ? 'Why it would help' : type === 'bug' ? 'More detail' : 'Context'} (optional)
         </label>
         <textarea
           id="fb-body"
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          placeholder={placeholders[type].body}
+          placeholder={suggestOnly ? undefined : placeholders[type].body}
           rows={3}
           className={`${styles.field} ${styles.textarea}`}
         />
       </div>
 
       <div className={styles.actions}>
-        <button type="submit" className={`${styles.button} ${styles.primary}`}>Submit on GitHub ↗</button>
-        <a
-          href={title.trim() ? buildEmailHref() : undefined}
-          onClick={!title.trim() ? (e) => e.preventDefault() : undefined}
-          className={styles.button}
-          aria-disabled={!title.trim()}
-        >
-          Submit via email
-        </a>
+        <button type="submit" className={`${styles.button} ${styles.primary}`}>Send by email</button>
+        <button type="button" className={styles.button} onClick={handleGitHub}>Submit on GitHub <span aria-hidden="true">↗</span></button>
       </div>
     </form>
   )
